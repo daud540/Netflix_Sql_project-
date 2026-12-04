@@ -53,7 +53,8 @@ GROUP BY 1;
 
 ### 2. Find the Most Common Rating for Movies and TV Shows
 
-```Select 
+```sql
+Select 
     type,
 	rating
 from	
@@ -83,7 +84,7 @@ WHERE release_year = 2020;
 
 ### 4. Find the Top 5 Countries with the Most Content on Netflix
 
-```
+```sql
 Select 
     UNNEST(STRING_TO_ARRAY(country, ',')) as new_country,
 	count(show_id) as total_content
@@ -121,7 +122,7 @@ WHERE TO_DATE(date_added, 'Month DD, YYYY') >= CURRENT_DATE - INTERVAL '6 years'
 
 ### 7. Find All Movies/TV Shows by Director 'Rajiv Chilaka'
 
-```
+```sql
 Select * from Netflix
 where director ILIKE '%Rajiv Chilaka%'
 ```
@@ -174,7 +175,8 @@ LIMIT 5;
 
 ### 11. List All Movies that are Documentaries
 
-```Select * from Netflix
+```sql
+Select * from Netflix
 where listed_in ILIKE '%documentaries'
 
 
